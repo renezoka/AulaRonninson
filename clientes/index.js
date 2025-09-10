@@ -52,11 +52,48 @@ const postCliente = (req,res)=>{
     customers.push(newCustomer)
     res.status(201).json(newCustomer)
 }
+
+const putCliente = (req, res) =>{
+    let customerId = parseInt(req.params.id)
+    let updateCustomer = req.body;
+
+    let index = customers.findIndex(c => c.id === customerId)
+
+    if(index !== -1) {
+        updateCustomer.id = customerId
+        customers[index] = updateCustomer
+        res.status(200).json(updateCustomer)
+    }else{
+        res.status(404).send('O cliente nao foi encontrado :(')
+    }
+}
+
+const patchCliente = (req,res) => {
+    const customerId = parseInt(req.params.id) 
+    const parcialCustomer = req.body
+
+    const index = customer.findIndex(c => c.id === customerId)
+
+    if(index !== -1){
+        customer[index] = {
+            ...customers[index],
+            ...parcialCustomer,
+            id : customerId
+        }
+        res.status(200).json(customer[index])
+    }else{
+        res.status(404).send("O cliente nao foi encontrado ;-;")
+    }
+}
+
 //ROTAS DA API
 app.get('/', hello);
 app.get('/clientes', getClientes)
 app.get('/clientes/:nome', getClienteByName)
 app.delete('/clientes/:id', delCliente)
+app.post('/cliente',postCliente)
+app.put('/cliente',putCliente)
+app.patch('/cliente',patchCliente)
 
 app.listen(3000, ()=>{
     console.log('O servidor está funcionando na porta 3000')
